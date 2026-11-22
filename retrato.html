@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Deformación facial — Malla 3D</title>
+  <style>
+    @font-face { font-family: "AGAU"; src: url("./css/AGAU-Regular.woff2") format("woff2"); font-display: swap; }
+    :root {
+      color-scheme: dark; --fondo: #080808; --panel: #111; --linea: #303030;
+      --texto: #f1f1eb; --secundario: #9c9c94; --acento: #c8ff2c; --error: #ff5b47;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); }
+    button, input { font: inherit; }
+    .cabecera { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 28px; border-bottom: 1px solid var(--linea); }
+    .cabecera h1 { margin: 0; font: 400 clamp(1.3rem, 2.4vw, 2rem)/1 "AGAU", Arial, sans-serif; letter-spacing: .02em; }
+    .cabecera p { margin: 4px 0 0; color: var(--secundario); }
+    .indicador { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+    .indicador::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #6a6a65; }
+    .indicador[data-tipo="ok"]::before { background: var(--acento); box-shadow: 0 0 14px #c8ff2c88; }
+    .indicador[data-tipo="error"] { color: var(--error); }
+    .indicador[data-tipo="error"]::before { background: var(--error); }
+    .aplicacion { min-height: calc(100vh - 88px); display: grid; grid-template-columns: minmax(0, 1fr) 340px; }
+    .visor {
+      min-width: 0; display: grid; place-items: center; position: relative; overflow: hidden; padding: 24px;
+      background: linear-gradient(#ffffff06 1px, transparent 1px), linear-gradient(90deg, #ffffff06 1px, transparent 1px), #050505;
+      background-size: 32px 32px;
+    }
+    #render-area {
+      --ratio: 1;
+      position: relative;
+      width: min(100%, calc((100vh - 136px) * var(--ratio)));
+      aspect-ratio: var(--ratio);
+      max-height: calc(100vh - 136px);
+    }
+    #render-area canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; box-shadow: 0 18px 70px #000; }
+    .inicio { width: min(430px, calc(100% - 32px)); position: absolute; z-index: 2; padding: 42px 30px; text-align: center; border: 1px solid var(--linea); background: #0c0c0cf2; backdrop-filter: blur(12px); }
+    .inicio[hidden] { display: none; }
+    .inicio strong { display: block; margin-bottom: 12px; font: 400 1.55rem/1.1 "AGAU", Arial, sans-serif; }
+    .inicio p { margin: 0 0 24px; color: var(--secundario); line-height: 1.55; }
+    .panel { padding: 24px; border-left: 1px solid var(--linea); background: var(--panel); overflow-y: auto; }
+    .panel fieldset { display: contents; }
+    .panel fieldset:disabled { opacity: .42; }
+    .panel h2 { margin: 0 0 24px; font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--secundario); }
+    .archivo, .boton { min-height: 46px; display: grid; place-items: center; padding: 10px 14px; border: 1px solid var(--linea); background: #191919; color: var(--texto); cursor: pointer; text-decoration: none; transition: border-color .18s, background .18s, color .18s; }
+    .archivo:hover, .boton:hover:not(:disabled) { border-color: var(--acento); color: var(--acento); }
+    .archivo--principal { background: var(--acento); border-color: var(--acento); color: #080808; font-weight: 700; }
+    .archivo--principal:hover { background: #d5ff5d; color: #080808; }
+    .archivo input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .boton:disabled { cursor: not-allowed; opacity: .4; }
+    .separador { margin: 24px 0; border: 0; border-top: 1px solid var(--linea); }
+    .modos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .modo.activo { border-color: var(--acento); background: var(--acento); color: #080808; }
+    .control { display: grid; gap: 9px; margin-bottom: 22px; }
+    .control label { display: flex; justify-content: space-between; gap: 16px; font-size: .92rem; }
+    .control output { color: var(--acento); font-variant-numeric: tabular-nums; }
+    .control small { color: var(--secundario); line-height: 1.35; }
+    input[type="range"] { width: 100%; height: 4px; margin: 4px 0; accent-color: var(--acento); cursor: ew-resize; }
+    .opcion { display: flex; align-items: center; gap: 10px; margin: 15px 0; color: var(--secundario); }
+    .opcion input { accent-color: var(--acento); }
+    .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
+    #comparar.activo { background: var(--acento); color: #080808; }
+    .documentacion { max-width: 1050px; margin: 0 auto; padding: 80px 28px 110px; }
+    .documentacion h2 { margin: 0 0 40px; font: 400 clamp(2rem, 5vw, 4.8rem)/.95 "AGAU", Arial, sans-serif; }
+    .documentacion h3 { margin: 42px 0 10px; font-size: 1rem; color: var(--acento); }
+    .documentacion p, .documentacion li { max-width: 790px; color: #c3c3bb; font-size: 1.05rem; line-height: 1.65; }
+    .documentacion code { padding: .14rem .38rem; background: #202020; color: var(--texto); }
+    .flujo { margin: 28px 0; padding: 22px; border: 1px solid var(--linea); font-family: ui-monospace, Consolas, monospace; color: var(--acento); line-height: 1.8; }
+    @media (max-width: 860px) {
+      .cabecera { align-items: flex-start; flex-direction: column; }
+      .aplicacion { grid-template-columns: 1fr; }
+      .visor { min-height: 62vh; }
+      #render-area { width: min(100%, calc(56vh * var(--ratio))); max-height: 56vh; }
+      .panel { border-left: 0; border-top: 1px solid var(--linea); }
+    }
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <div><h1>Deformación facial / malla 3D</h1><p>MediaPipe Face Landmarker + Three.js</p></div>
+    <div class="indicador" id="estado" role="status" aria-live="polite">Preparando modelo facial</div>
+  </header>
+
+  <main>
+    <section class="aplicacion" aria-label="Editor de geometría facial">
+      <div class="visor">
+        <div id="render-area"></div>
+        <div class="inicio" id="inicio">
+          <strong>Carga un retrato frontal</strong>
+          <p>La imagen se procesa localmente. Utiliza una fotografía nítida, frontal y con un solo rostro.</p>
+          <label class="archivo archivo--principal">Seleccionar fotografía<input class="entrada-archivo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h2>Parámetros geométricos</h2>
+        <div class="modos">
+          <button class="boton modo activo" id="modo-foto" type="button">Fotografía</button>
+          <button class="boton modo" id="modo-camara" type="button">Cámara live</button>
+        </div>
+        <label class="archivo" id="control-archivo">Cambiar fotografía<input class="entrada-archivo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <hr class="separador">
+        <fieldset id="parametros" disabled>
+          <div class="control">
+            <label for="simetria">Simetría <output id="valor-simetria">0%</output></label>
+            <input id="simetria" type="range" min="0" max="100" value="0">
+          </div>
+          <div class="control">
+            <label for="elongacion">Elongación <output id="valor-elongacion">0%</output></label>
+            <input id="elongacion" type="range" min="-20" max="45" value="0">
+          </div>
+          <div class="control">
+            <label for="mandibula">Mandíbula <output id="valor-mandibula">0%</output></label>
+            <input id="mandibula" type="range" min="-35" max="35" value="0">
+          </div>
+          <div class="control">
+            <label for="ojos">Escala ocular <output id="valor-ojos">0%</output></label>
+            <input id="ojos" type="range" min="-15" max="40" value="0">
+          </div>
+          <div class="control">
+            <label for="separacion">Separación ocular <output id="valor-separacion">0%</output></label>
+            <input id="separacion" type="range" min="-20" max="30" value="0">
+          </div>
+          <label class="opcion"><input id="malla" type="checkbox"> Mostrar topología triangular</label>
+          <div class="acciones">
+            <button class="boton" id="comparar" type="button">Ver original</button>
+            <button class="boton" id="reiniciar" type="button">Reiniciar</button>
+          </div>
+          <button class="boton" id="descargar" type="button" style="width:100%; margin-top:8px">Descargar PNG</button>
+        </fieldset>
+      </aside>
+      <video id="video" playsinline muted hidden></video>
+    </section>
+
+    <section class="documentacion">
+      <h2>Referencia técnica para explorar</h2>
+      <div class="flujo">fotografía → 478 landmarks → topología canónica → textura UV → deformación de vértices → WebGL</div>
+      <h3>Qué cambió</h3>
+      <p>La fotografía ya no se divide en recortes. Los primeros 468 puntos detectados se convierten en vértices de una geometría 3D. Las caras triangulares provienen del modelo canónico de MediaPipe y la fotografía funciona como textura.</p>
+      <h3>Deformación continua</h3>
+      <p><code>actualizarGeometria()</code> recalcula todos los vértices desde su posición original. La mandíbula usa <code>smoothstep()</code>; los ojos utilizan pesos gaussianos; la simetría interpola cada vértice con su pareja especular.</p>
+      <h3>Textura y borde</h3>
+      <p>Las coordenadas UV salen de los landmarks. Alrededor del rostro se agrega un anillo de transición con vértices exteriores fijos. Ese anillo absorbe los cambios de forma y conserva la continuidad con cabello, orejas y fondo, sin desenfoques ni máscaras.</p>
+      <h3>Dónde experimentar</h3>
+      <ul>
+        <li>Cambien los radios <code>RADIO_OJO_X</code> y <code>RADIO_OJO_Y</code>.</li>
+        <li>Modifiquen <code>deformarOjos()</code> o agreguen grupos para nariz, boca y frente.</li>
+        <li>Alteren el shader para desaturar, cambiar el tono de piel o introducir pulsaciones.</li>
+        <li>En el modo cámara, comparen distintos valores de <code>SUAVIZADO_VIDEO</code> para estudiar estabilidad y respuesta.</li>
+        <li>Exageren los límites y documenten cuándo la identidad deja de parecer humana.</li>
+      </ul>
+      <h3>Ejecución</h3>
+      <p>Debe abrirse desde GitHub Pages o un servidor local como <code>python -m http.server 8000</code>. Las bibliotecas, el modelo de detección y la topología se obtienen por CDN. La fotografía permanece dentro del navegador.</p>
+    </section>
+  </main>
+  <script type="module" src="./retrato.js"></script>
+</body>
+</html>
