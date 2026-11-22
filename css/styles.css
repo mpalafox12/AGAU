@@ -21,6 +21,7 @@
     --font-size-h1: 5rem;
     --font-size-h2: 4rem;
     --font-size-h3: 2rem;
+    --font-size-menu: 4rem;
 }
 
 * {
@@ -29,11 +30,15 @@
 
 /* ESTILOS GENERALES */
 html, body {
-  min-height: 100%;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: hidden;
 }
 
 body {
-    background-color: var(--fondo-claro);
+    background: #C5C4C4;
+    background: linear-gradient(0deg, rgba(197, 196, 196, 1) 0%, rgba(251, 252, 244, 1) 100%);
     color: var(--gris-oscuro);
     font-family: var(--font-cuerpo);
     font-size: var(--font-size);
@@ -69,13 +74,15 @@ body {
 
 .menu {
     margin: 0;
-    font-size: 20px;
+    font-size:25px;
 }
 
 
 /* CONTÁCTANOS */
 
-.contactanos {margin: 0;}
+.contactanos {
+    margin: 0;
+    font-size: 25px;}
 
 
 /* CONTENEDOR PRINCIPAL */
@@ -90,9 +97,8 @@ main {
 /* TEXTO AMARILLO */
 
 .texto-fondo-header {
-    position: absolute;
-    top: 0;
-    right: 30px;
+    top: 10px;
+    left: 100px;
 
     text-align: right;
     color: #E0E500;
@@ -105,19 +111,9 @@ main {
 
 .texto-fondo-header p {
     margin: 0;
+    
 }
 
-
-/* TEXTO GRIS GRANDE */
-
-.texto-principal-header {
-  position: relative;
-    left: 5%;
-    width: 95%;
-
-    color: #333333;
-    font-weight: 600;
-}
 
 h1 {
     font-family: var(--font-cuerpo);
@@ -125,9 +121,16 @@ h1 {
     font-weight: 900;
     line-height: 1.15;
     letter-spacing: .02em;
-    margin: .5em 0 1em 0;
-    white-space: nowrap;
     text-align: center;
+
+   position: relative;
+    top: -180px;
+    left: 0;
+    right: auto;
+    width: 100%;
+
+    color: #333333;
+    font-weight: 600;
 }
 
 h2 {
@@ -136,7 +139,47 @@ h2 {
     font-weight: 900;
     line-height: 1.15;
     letter-spacing: .02em;
-    margin: 0;
-    white-space: nowrap;
     text-align: center;
+    
+}
+
+.texto-principal-frase {
+    font-family: var(--font-cuerpo);
+    font-size: clamp(20px, 3vw, 1000px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: .02em;
+   
+  
+    text-align: center;
+    position: relative;
+    top: -50px;
+}
+
+.navegacion {
+    justify-content: left;
+    align-items: left;
+    margin-top: 20px;
+    position: relative;
+    left: 350px;
+
+    font-family: var(--font-cuerpo);
+    font-size: var(--font-size-menu);
+    text-align: left;
+    line-height: 1.5;
+    margin-top: 300px;
+    margin-bottom: 300px;
+}
+
+.frase-navegacion {
+    font-family: var(--font-titulos);
+    font-size: clamp(30px, 6vw, 1000px);
+    font-weight: 600;
+    text-align: right;
+    line-height: 1;
+    color: var(--amarillo);
+
+    position: relative;
+    right: 400px;
+    top: -300px;
 }
