@@ -29,6 +29,10 @@
 }
 
 /* ESTILOS GENERALES */
+html {
+    scroll-behavior: smooth;
+}
+
 html, body {
     width: 100%;
     max-width: 100%;
@@ -37,7 +41,6 @@ html, body {
 }
 
 body {
-    background: #C5C4C4;
     background: linear-gradient(0deg, rgba(197, 196, 196, 1) 0%, rgba(251, 252, 244, 1) 100%);
     color: var(--gris-oscuro);
     font-family: var(--font-cuerpo);
@@ -62,6 +65,10 @@ body {
 
 /* LOGOTIPO */
 
+.logo {
+    display: inline-block;
+}
+
 .logo svg {
     display: block;
     width: 180px;
@@ -73,8 +80,43 @@ body {
 /* MENÚ */
 
 .menu {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
     margin: 0;
-    font-size:25px;
+    padding: 0;
+    font-family: var(--font-cuerpo);
+    font-size: 25px;
+}
+
+.menu-desplegable {
+    position: absolute;
+    top: calc(100% - 25px);
+    left: 40px;
+    z-index: 20;
+    min-width: 280px;
+    padding: 24px 32px;
+    background: var(--fondo-claro);
+    border: 1px solid var(--gris-claro);
+    box-shadow: 0 16px 40px rgba(53, 53, 53, 0.16);
+}
+
+.menu-desplegable[hidden] {
+    display: none;
+}
+
+.menu-desplegable a {
+    display: block;
+    color: var(--gris-oscuro);
+    text-decoration: none;
+    font-size: clamp(20px, 2vw, 30px);
+    line-height: 1.8;
+}
+
+.menu-desplegable a:hover,
+.menu-desplegable a:focus-visible {
+    color: var(--amarillo);
 }
 
 
@@ -182,4 +224,81 @@ h2 {
     position: relative;
     right: 400px;
     top: -300px;
+}
+
+.apartado-final {
+    font-family: var(--font-cuerpo);
+    font-size: var(--font-size-h1);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: .02em;
+
+    position: relative;
+    left: 50px;
+    top: -150px;
+}
+
+.frase_a-apartadofinal {
+    font-family: var(--font-titulos);
+    font-size: var(--font-size-h1);
+    font-weight: 600;
+    color: var(--amarillo);
+    text-align: right;
+
+    position: relative;
+    right: 60px;
+    top: -600px;
+}
+
+.frase_b-apartadofinal {
+ font-family: var(--font-titulos);
+ font-size: var(--font-size-h1);
+ font-weight: 600;
+ color: var(--amarillo);
+ text-align: left;
+
+ position: relative;
+ top: -300px;
+}
+
+.lugar {
+    font-family: var(--font-cuerpo);
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: .02em;
+
+    position: relative;
+    right: -1050px;
+    top: -400px;
+}
+.fecha {
+    font-family: var(--font-cuerpo);
+    font-size: var(--font-size-h3);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: .02em;
+
+    position: relative;
+    right: -1050px;
+    top: -445px;
+}
+
+.contacto-footer {
+   font-family: var(--font-cuerpo);
+    font-size: var(--font-size-h3);
+    font-weight: 600;
+    text-align: left;
+
+    position: relative;
+    top: -550px;
+    left: 55px;
+    bottom: 0px;
+}
+
+.titulo-crispr {
+    font-family: var(--font-cuerpo);
+    font-size: var(--font-size-h1);
+}
+
 }
