@@ -343,8 +343,8 @@ h2 {
 
 .navegacion a:hover,
 .navegacion a:focus-visible {
-    color: var(--amarillo);
-    font-family: var(--font-titulos);
+    color: var(--gris-oscuro);
+    font-family: inherit;
 }
 
 .frase-navegacion {
@@ -702,6 +702,110 @@ h2 {
     line-height: 1;
 }
 
+.pagina-crispr .sectionb-crispr {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: clamp(140px, 29vh, 190px) clamp(24px, 3vw, 34px) 80px;
+}
+
+.pagina-crispr .textointro-crispr {
+    position: relative;
+    z-index: 1;
+    width: min(62%, 680px);
+    color: var(--gris-oscuro);
+    font-size: clamp(18px, 2.2vw, 28px);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.pagina-crispr .textointro-crispr p {
+    margin: 0;
+}
+
+.pagina-crispr .texto-fondo-crispr {
+    position: absolute;
+    top: max(0px, calc(8vh - 100px));
+    right: 0;
+    width: 50vw;
+    color: var(--amarillo);
+    font-family: var(--font-titulos);
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.pagina-crispr .texto-fondo-crispr p {
+    margin: 0;
+}
+
+.pagina-crispr .tipos-edicion-crispr {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(48px, 8vw, 112px);
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 24px clamp(32px, 8vw, 104px) 80px;
+}
+
+.pagina-crispr .tipo-edicion-crispr {
+    position: relative;
+    z-index: 1;
+}
+
+.pagina-crispr .tipo-edicion-crispr h2 {
+    margin: 0 0 clamp(20px, 2.5vw, 32px);
+    color: var(--gris-oscuro);
+    font-family: var(--font-cuerpo);
+    font-size: clamp(32px, 4.4vw, 58px);
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: left;
+}
+
+.pagina-crispr .tipo-edicion-crispr p {
+    margin: 0;
+    color: var(--gris-oscuro);
+    font-size: clamp(18px, 2.1vw, 28px);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.pagina-crispr .texto-fondo-exvivo,
+.pagina-crispr .texto-fondo-invivo {
+    position: absolute;
+    z-index: 0;
+    color: var(--amarillo);
+    font-family: var(--font-titulos);
+    font-size: clamp(56px, 7.2vw, 92px);
+    font-weight: 600;
+    line-height: 1.15;
+    pointer-events: none;
+}
+
+.pagina-crispr .texto-fondo-exvivo {
+    top: 50%;
+    left: 0;
+    max-width: 100%;
+    text-align: left;
+}
+
+.pagina-crispr .texto-fondo-invivo {
+    top: 30%;
+    right: 0;
+    max-width: 100%;
+    text-align: right;
+}
+
+.pagina-crispr .texto-fondo-exvivo p,
+.pagina-crispr .texto-fondo-invivo p {
+    margin: 0;
+}
+
 @media (max-width: 600px) {
     .pagina-crispr .contenido {
         min-height: calc(100svh - 61px);
@@ -718,5 +822,53 @@ h2 {
 
     .pagina-crispr .header-titulo-crispr h1 {
         font-size: clamp(54px, 13vw, 78px);
+    }
+
+    .pagina-crispr .sectionb-crispr {
+        min-height: 100svh;
+        padding: 140px 24px 64px;
+    }
+
+    .pagina-crispr .textointro-crispr {
+        width: 100%;
+        font-size: clamp(17px, 4.5vw, 20px);
+    }
+
+    .pagina-crispr .texto-fondo-crispr {
+        top: 0;
+        right: 0;
+        width: 75vw;
+        font-size: clamp(30px, 8vw, 44px);
+        opacity: 0.45;
+    }
+
+    .pagina-crispr .tipos-edicion-crispr {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        min-height: 0;
+        padding: 24px 24px 80px;
+    }
+
+    .pagina-crispr .tipo-edicion-crispr h2 {
+        font-size: clamp(30px, 8vw, 40px);
+    }
+
+    .pagina-crispr .tipo-edicion-crispr p {
+        font-size: clamp(17px, 4.5vw, 20px);
+    }
+
+    .pagina-crispr .texto-fondo-exvivo {
+        top: 38%;
+        left: 0;
+        font-size: clamp(42px, 11vw, 58px);
+        opacity: 0.35;
+    }
+
+    .pagina-crispr .texto-fondo-invivo {
+        top: 68%;
+        right: 0;
+        font-size: clamp(42px, 11vw, 58px);
+        text-align: right;
+        opacity: 0.35;
     }
 }
