@@ -10,22 +10,24 @@
     <title>AGAU | Alteración Genética Artificial Universal</title>
 
     <link rel="stylesheet" href="./css/styles.css">
+    <script src="./js/link-scramble.js" defer></script>
 </head>
 
 <body>
 
     <header class="encabezado">
 
-        <button class="menu" type="button" aria-expanded="false" aria-controls="menu-desplegable">MENÚ</button>
+        <button class="menu" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu-desplegable">
+            <span class="menu-text">MENÚ</span>
+            <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
 
         <nav class="menu-desplegable" id="menu-desplegable" aria-label="Menú principal" hidden>
-            <a href="./index.html#frase-principal">INICIO</a>
             <a href="./CRISPR.html">CRISPR</a>
             <a href="./CASOSEXITOSOS.html">CASOS EXITOSOS</a>
             <a href="./PROYECTO.html">PROYECTO</a>
             <a href="./EXPERIENCIA.html">EXPERIENCIA</a>
             <a href="./TIPOGRAFIA.html">TIPOGRAFÍA</a>
-            <a href="./NOSOTRAS.html">NOSOTRAS</a>
         </nav>
 
         <a class="logo" href="./index.html" aria-label="Ir a la página de inicio">
@@ -63,9 +65,9 @@
         </div>
 
         <div class="texto-principal-header">
-            <h1>
-                LA GENÉTICA YA <br>
-                NO ES UN LÍMITE
+            <h1 aria-label="LA GENÉTICA YA NO ES UN LÍMITE">
+                <span class="titulo-linea" aria-hidden="true">LA GENÉTICA YA</span><br>
+                <span class="titulo-linea" aria-hidden="true">NO ES UN LÍMITE</span>
             </h1>
         </div>
 
@@ -81,17 +83,31 @@
         </section>
 
         <section class="navegacion">
-        <nav>
-            <a href="./CRISPR.html">CRISPR</a> <br>
-            <a href="./CASOSEXITOSOS.html">CASOS EXITOSOS</a> <br>
-            <a href="./PROYECTO.html">PROYECTO</a> <br>
-            <a href="./EXPERIENCIA.html">EXPERIENCIA</a> <br>
-            <a href="./TIPOGRAFIA.html">TIPOGRAFÍA</a> <br>
-            <a href="./NOSOTRAS.html">NOSOTRAS</a>
-        </nav>
-        <div class="frase-navegacion">
-            <p>Transforma <br> tu futuro </p>
-        </div>
+            <nav aria-label="Secciones">
+                <a href="./CRISPR.html">
+                    <img src="./img/Asset 5-100.jpg" alt="">
+                    <span class="link-label">CRISPR</span>
+                </a>
+                <a href="./CASOSEXITOSOS.html">
+                    <img src="./img/Asset 10.png" alt="">
+                    <span class="link-label">CASOS EXITOSOS</span>
+                </a>
+                <a href="./PROYECTO.html">
+                    <img src="./img/Asset 8.png" alt="">
+                    <span class="link-label">PROYECTO</span>
+                </a>
+                <a href="./EXPERIENCIA.html">
+                    <img src="./img/Asset 11.png" alt="">
+                    <span class="link-label">EXPERIENCIA</span>
+                </a>
+                <a href="./TIPOGRAFIA.html">
+                    <img src="./img/Asset 9.png" alt="">
+                    <span class="link-label">TIPOGRAFÍA</span>
+                </a>
+            </nav>
+            <div class="frase-navegacion">
+                <p>Transforma <br> tu futuro </p>
+            </div>
         </section>
         
         <section class="apartado-final">
@@ -102,6 +118,11 @@
                 POSIBILIDADES <br>
                 ILIMITADAS
             </p>
+            <div class="imagenes-apartado-final" aria-hidden="true">
+                <img class="imagen-final-dna" src="./img/Asset 5-100.jpg" alt="">
+                <img class="imagen-final-muestras" src="./img/Asset 4-100.jpg" alt="">
+                <img class="imagen-final-laboratorio" src="./img/Asset 11.png" alt="">
+            </div>
             <div class="frase_a-apartadofinal">
                 <p>SECUENCIA <br> VERIFICADA</p>
             </div>
@@ -110,25 +131,39 @@
             </div>
         </section>
 
-        <section class="footer">
-
-        <div class="lugar">
-            <p>CENTRO DE DISEÑO <BR>
-            CINE Y TELEVISIÓN</p>
-        </div>
-
-        <div class="fecha">
-            <p>9-10 DIC 2026</p>
-        </div>
-
-        <div class="contacto-footer">
-            <p>CONTÁCTANOS <br>
-                mpalafox@centro.edu.mx CV<br>
-                abonilla@centro.edu.mx CV<br>
-                tramirez@centro.edu.mx CC
-            </p>
-        </div>
-        </section>
+        <footer class="footer">
+            <div class="footer-left">
+                <p class="footer-slogan">ADAPTA<br>MEJORA<br>EVOLUCIONA</p>
+                <div class="footer-contact">
+                    <p class="footer-contact-title">CONTÁCTANOS</p>
+                    <a class="footer-email" href="mailto:mpalafox@centro.edu.mx">
+                        <span>Email</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 19 19 5M8 5h11v11"></path>
+                        </svg>
+                    </a>
+                </div>
+                <a class="footer-logo" href="./index.html" aria-label="Ir a la página de inicio">
+                    <img src="./img/SVG/Asset 1.svg" alt="AGAU">
+                </a>
+            </div>
+            <nav class="footer-links" aria-label="Secciones">
+                <a href="./CRISPR.html">CRISPR</a>
+                <a href="./CASOSEXITOSOS.html">CASOS EXITOSOS</a>
+                <a href="./PROYECTO.html">PROYECTO</a>
+                <a href="./EXPERIENCIA.html">EXPERIENCIA</a>
+                <a href="./TIPOGRAFIA.html">TIPOGRAFÍA</a>
+            </nav>
+            <div class="footer-info">
+                <p class="footer-school">CENTRO DE DISEÑO<br>CINE Y TELEVISIÓN</p>
+                <p class="footer-date">9 y 10 DIC 2026</p>
+                <a class="footer-address" href="https://www.google.com/maps/search/?api=1&amp;query=Av+Constituyentes+455%2C+Am%C3%A9rica%2C+Miguel+Hidalgo%2C+11820+Ciudad+de+M%C3%A9xico%2C+CDMX" target="_blank" rel="noopener noreferrer">
+                    Av Constituyentes 455,<br>
+                    América, Miguel Hidalgo,<br>
+                    11820 Ciudad de México, CDMX
+                </a>
+            </div>
+        </footer>
 
 <script>
     const menuButton = document.querySelector('.menu');
