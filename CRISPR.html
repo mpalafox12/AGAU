@@ -63,9 +63,14 @@
 
     <section class="sectionb-crispr">
         <div class="textointro-crispr">
+            <h2>¿QUÉ ES EL CRISPR?</h2>
             <p>CRISPR es una tecnología de edición genética que permite modificar el ADN de forma precisa: cortar, desactivar, corregir o insertar genes. Funciona como un "corrector de texto" para el código de la vida.</p>
             <p>CRISPR no fue inventado de cero: se descubrió en bacterias. Ellas lo usan como sistema de defensa contra virus. Cuando un virus las ataca, guardan fragmentos de su ADN como una "lista de buscados". Si el virus regresa, lo reconocen y lo destruyen. En 2012, Jennifer Doudna y Emmanuelle Charpentier demostraron que este sistema podría programarse para editar cualquier ADN. Por ello recibieron el Premio Nobel de Química en 2020.</p>
         </div>
+        <figure class="caso-imagen imagen-intro-crispr">
+            <img src="./img/Asset 5-100.jpg" alt="Ilustración de una estructura de ADN">
+            <figcaption>UNA HERRAMIENTA PARA EDITAR EL ADN</figcaption>
+        </figure>
         <div class="texto-fondo-crispr" aria-hidden="true">
             <p>ALTERACIÓN<br>GENÉTICA<br>ARTIFICIAL<br>UNIVERSAL</p>
         </div>
@@ -75,10 +80,18 @@
         <article class="tipo-edicion-crispr tipo-exvivo">
             <h2>EDICIÓN EXVIVO</h2>
             <p>Ex vivo (fuera del cuerpo): se extraen células del paciente, se editan en el laboratorio y se devuelven mediante una infusión intravenosa. Así funciona la terapia aprobada para anemia falciforme.</p>
+            <figure class="caso-imagen imagen-tipo-crispr">
+                <img src="./img/Asset 4.png" alt="Muestra manipulada en un laboratorio">
+                <figcaption>EDICIÓN FUERA DEL CUERPO</figcaption>
+            </figure>
         </article>
         <article class="tipo-edicion-crispr tipo-invivo">
             <h2>EDICIÓN INVIVO</h2>
             <p>In vivo (dentro del cuerpo): se administra el sistema CRISPR directamente, por ejemplo con una inyección, usando vehículos como nanopartículas lipídicas o virus modificados.</p>
+            <figure class="caso-imagen imagen-tipo-crispr">
+                <img src="./img/Asset 8.png" alt="Ilustración de una estructura de ADN">
+                <figcaption>EDICIÓN DENTRO DEL CUERPO</figcaption>
+            </figure>
         </article>
         <div class="texto-fondo-exvivo" aria-hidden="true">
             <p>FUERA DEL<br>CUERPO</p>
@@ -87,6 +100,73 @@
             <p>DENTRO<br>DEL<br>CUERPO</p>
         </div>
     </section>
+
+    <section class="procedimiento-crispr" aria-label="Procedimiento CRISPR">
+        <div class="procedimiento-fondo" aria-hidden="true">
+            <p>PROTOCOLO</p>
+            <p>CAS9</p>
+        </div>
+
+        <article class="procedimiento-contenido">
+            <h2>PROCEDIMIENTO</h2>
+            <p><span>-</span>Se diseña el ARN guía para que coincida con el gen objetivo.</p>
+            <p><span>-</span>El ARN guía lleva a Cas9 hasta ese lugar del genoma.</p>
+            <p><span>-</span>Cas9 corta las dos hebras del ADN.</p>
+            <p><span>-</span>La célula repara el corte, y en ese momento se puede desactivar un gen, corregirlo o insertar uno nuevo.</p>
+        </article>
+
+        <div class="procedimiento-pasos" aria-label="Pasos del procedimiento">
+            <article class="paso-crispr">
+                <img src="./img/Asset 11.png" alt="">
+                <h3>EVALUACIÓN PREVIA</h3>
+            </article>
+            <article class="paso-crispr">
+                <img src="./img/Asset 4-100.jpg" alt="">
+                <h3>EXTRACCIÓN DE CÉLULAS</h3>
+            </article>
+            <article class="paso-crispr">
+                <img src="./img/Asset 3-100.jpg" alt="">
+                <h3>INFUSIÓN</h3>
+            </article>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <p class="footer-slogan">ADAPTA<br>MEJORA<br>EVOLUCIONA</p>
+            <div class="footer-contact">
+                <p class="footer-contact-title">CONTÁCTANOS</p>
+                <a class="footer-email" href="mailto:mpalafox@centro.edu.mx">
+                    <span>Email</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M8 5h11v11"></path>
+                    </svg>
+                </a>
+            </div>
+            <a class="footer-logo" href="./index.html" aria-label="Ir a la página de inicio">
+                <img src="./img/SVG/Asset 1.svg" alt="AGAU">
+            </a>
+        </div>
+
+        <nav class="footer-links" aria-label="Secciones">
+            <a href="./CRISPR.html">CRISPR</a>
+            <a href="./CASOSEXITOSOS.html">CASOS EXITOSOS</a>
+            <a href="./PROYECTO.html">PROYECTO</a>
+            <a href="./EXPERIENCIA.html">EXPERIENCIA</a>
+            <a href="./TIPOGRAFIA.html">TIPOGRAFÍA</a>
+        </nav>
+
+        <div class="footer-info">
+            <p class="footer-school">CENTRO DE DISEÑO<br>CINE Y TELEVISIÓN</p>
+            <p class="footer-date">9 y 10 DIC 2026</p>
+            <a class="footer-address" href="https://www.google.com/maps/search/?api=1&amp;query=Av+Constituyentes+455%2C+Am%C3%A9rica%2C+Miguel+Hidalgo%2C+11820+Ciudad+de+M%C3%A9xico%2C+CDMX" target="_blank" rel="noopener noreferrer">
+                Av Constituyentes 455,<br>
+                América, Miguel Hidalgo,<br>
+                11820 Ciudad de México, CDMX
+            </a>
+        </div>
+    </footer>
+
 <script>
     const menuButton = document.querySelector('.menu');
     const menuDesplegable = document.querySelector('.menu-desplegable');
