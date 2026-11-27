@@ -1846,3 +1846,182 @@ h2 {
         padding-top: 18px;
     }
 }
+
+/* PANTALLA DE BIENVENIDA (INTRO) */
+
+.texto-fondo-header .linea {
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+}
+
+.intro {
+    display: none;
+}
+
+.intro-activa .intro,
+.intro-saliendo .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    gap: clamp(16px, 2.5vh, 32px);
+    padding: 24px 16px;
+    pointer-events: none;
+}
+
+.intro-espacio-logo,
+.intro-espacio-subtitulo {
+    flex-shrink: 0;
+    width: 1px;
+}
+
+.intro-pregunta {
+    max-width: 34ch;
+    margin: clamp(8px, 2vh, 24px) 0 0;
+    font-family: var(--font-cuerpo);
+    font-size: clamp(16px, 1.6vw, 24px);
+    letter-spacing: .02em;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.intro-cta {
+    pointer-events: auto;
+    border: 1px solid var(--gris-oscuro);
+    background: transparent;
+    color: var(--gris-oscuro);
+    cursor: pointer;
+    padding: 14px 28px;
+    font-family: var(--font-cuerpo);
+    font-size: clamp(15px, 1.2vw, 19px);
+    letter-spacing: .02em;
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.intro-cta:hover,
+.intro-cta:focus-visible {
+    background: var(--amarillo);
+    border-color: var(--amarillo);
+}
+
+/* Mientras la intro está activa: sin scroll y el resto del contenido oculto */
+html.intro-activa,
+html.intro-activa body {
+    overflow: hidden;
+}
+
+.intro-activa .menu,
+.intro-activa .contactanos,
+.intro-activa main > :not(.texto-fondo-header) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro-activa .logo {
+    pointer-events: none;
+}
+
+/* Evita el salto inicial: se muestra hasta que JS coloca logo y significado */
+.intro-activa:not(.intro-lista) .logo,
+.intro-activa:not(.intro-lista) .texto-fondo-header,
+.intro-activa:not(.intro-lista) .intro {
+    opacity: 0;
+}
+
+.intro-activa .intro-pregunta,
+.intro-activa .intro-cta {
+    transition: opacity 600ms ease;
+}
+
+/* Transición de salida */
+.intro-saliendo .intro {
+    opacity: 0;
+    transition: opacity 400ms ease;
+}
+
+.intro-saliendo .logo svg,
+.intro-saliendo .texto-fondo-header .linea {
+    transition: transform 1100ms cubic-bezier(.65, 0, .35, 1);
+}
+
+.intro-saliendo .menu,
+.intro-saliendo .contactanos,
+.intro-saliendo main > :not(.texto-fondo-header) {
+    transition: opacity 900ms ease 700ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-saliendo .logo svg,
+    .intro-saliendo .texto-fondo-header .linea,
+    .intro-saliendo .menu,
+    .intro-saliendo .contactanos,
+    .intro-saliendo main > :not(.texto-fondo-header) {
+        transition-duration: 1ms;
+        transition-delay: 0ms;
+    }
+}
+
+
+/* FONDO 3D DE ADN (js/fondo-adn.js) */
+
+.fondo-adn {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1200ms ease;
+}
+
+.fondo-adn.visible {
+    opacity: 1;
+}
+
+@media (max-width: 760px) {
+    .fondo-adn.visible {
+        opacity: .6;
+    }
+}
+
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--gris-claro);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gris-oscuro);
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+    background: var(--amarillo);
+}
+
+/* Firefox (no admite color en hover) */
+@supports not selector(::-webkit-scrollbar) {
+    html {
+        scrollbar-color: var(--gris-oscuro) var(--gris-claro);
+        scrollbar-width: thin;
+    }
+}
+
+
+/* PANEL dat.gui DEL FONDO 3D (solo con ?gui) */
+
+.panel-adn {
+    z-index: 1000 !important;
+}
