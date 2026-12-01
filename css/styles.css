@@ -13,7 +13,7 @@
     --gris-oscuro: #353535;
     --gris-claro: #c5c4c4;
     --fondo-claro: #fbfcf4;
-    --gris-medio: 118 118 116; /* #767674: amarillo ~3.4:1, gris oscuro ~2.7:1 */
+    --gris-medio: 118 118 116; /* #767674, tono del gradiente de contraste */
 
     --font-titulos: "antarctican-mono", sans-serif;
     --font-cuerpo: "AGAU", sans-serif;
@@ -698,7 +698,7 @@ h2 {
     color: var(--amarillo);
     font-family: var(--font-titulos);
     font-size: clamp(36px, 6vw, 72px);
-    font-weight: 400;
+    font-weight: 700;
     line-height: 1;
     white-space: nowrap;
 }
@@ -2090,27 +2090,41 @@ html.intro-activa body {
 
 
 /* GRADIENTE DE CONTRASTE (js/fondo-gradiente.js)
-   Gira con el scroll hacia el texto amarillo visible y oscurece ese borde
-   para que el amarillo se lea; el resto de la pantalla queda claro. */
+   Gira con el scroll hacia el texto amarillo visible y oscurece suavemente
+   ese borde para ayudar a leer el amarillo; el resto de la pantalla queda claro.
+   Dos capas (una por extremo) con caída escalonada, sin cortes duros. */
 
 .fondo-gradiente {
-    --ga: 90deg;   /* ángulo: el extremo 100% apunta al texto amarillo dominante */
-    --fa: 0;       /* intensidad del extremo 100% */
-    --fb: 0;       /* intensidad del extremo 0% (amarillo en el lado opuesto) */
-    --pa: 100%;    /* desde dónde es gris pleno el extremo 100% */
-    --pb: 0%;      /* hasta dónde es gris pleno el extremo 0% */
+    --gradiente-intensidad: 0.6; /* opacidad máxima del gris (0-1): más alto = más contraste */
+
+    --ga: 90deg;  /* ángulo: el extremo A apunta al texto amarillo dominante */
+    --fa: 0;      /* intensidad del extremo A (0-1) */
+    --fb: 0;      /* intensidad del extremo opuesto B (0-1) */
+    --pa: 0%;     /* cuánto entra el gris pleno desde el borde A */
+    --pb: 0%;     /* cuánto entra el gris pleno desde el borde B */
+
+    --alfa-a: calc(var(--fa) * var(--gradiente-intensidad));
+    --alfa-b: calc(var(--fb) * var(--gradiente-intensidad));
 
     position: fixed;
     inset: 0;
     z-index: -2;
     pointer-events: none;
-    background: linear-gradient(var(--ga),
-        rgb(var(--gris-medio) / var(--fb)) 0%,
-        rgb(var(--gris-medio) / var(--fb)) var(--pb),
-        rgb(var(--gris-medio) / 0) calc(var(--pb) + 18%),
-        rgb(var(--gris-medio) / 0) calc(var(--pa) - 18%),
-        rgb(var(--gris-medio) / var(--fa)) var(--pa),
-        rgb(var(--gris-medio) / var(--fa)) 100%);
+    background:
+        linear-gradient(var(--ga),
+            rgb(var(--gris-medio) / 0) calc(100% - var(--pa) - 45%),
+            rgb(var(--gris-medio) / calc(var(--alfa-a) * .08)) calc(100% - var(--pa) - 34%),
+            rgb(var(--gris-medio) / calc(var(--alfa-a) * .28)) calc(100% - var(--pa) - 22%),
+            rgb(var(--gris-medio) / calc(var(--alfa-a) * .6)) calc(100% - var(--pa) - 10%),
+            rgb(var(--gris-medio) / var(--alfa-a)) calc(100% - var(--pa)),
+            rgb(var(--gris-medio) / var(--alfa-a)) 100%),
+        linear-gradient(calc(var(--ga) + 180deg),
+            rgb(var(--gris-medio) / 0) calc(100% - var(--pb) - 45%),
+            rgb(var(--gris-medio) / calc(var(--alfa-b) * .08)) calc(100% - var(--pb) - 34%),
+            rgb(var(--gris-medio) / calc(var(--alfa-b) * .28)) calc(100% - var(--pb) - 22%),
+            rgb(var(--gris-medio) / calc(var(--alfa-b) * .6)) calc(100% - var(--pb) - 10%),
+            rgb(var(--gris-medio) / var(--alfa-b)) calc(100% - var(--pb)),
+            rgb(var(--gris-medio) / var(--alfa-b)) 100%);
 }
 
 
