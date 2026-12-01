@@ -13,6 +13,7 @@
     --gris-oscuro: #353535;
     --gris-claro: #c5c4c4;
     --fondo-claro: #fbfcf4;
+    --gris-medio: 118 118 116; /* #767674: amarillo ~3.4:1, gris oscuro ~2.7:1 */
 
     --font-titulos: "antarctican-mono", sans-serif;
     --font-cuerpo: "AGAU", sans-serif;
@@ -21,6 +22,24 @@
 
 * {
     box-sizing: border-box;
+}
+
+/* JERARQUÍA TIPOGRÁFICA
+   Títulos y textos en peso regular (el corte de AGAU); el énfasis dentro
+   de los bloques de texto se marca con negritas e itálicas. */
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 400;
+}
+
+strong,
+b {
+    font-weight: 700;
+}
+
+em,
+i {
+    font-style: italic;
 }
 
 /* ESTILOS GENERALES */
@@ -247,7 +266,7 @@ main {
 
     font-family: var(--font-titulos);
     font-size: clamp(40px, 6vw, 95px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.05;
 }
 
@@ -260,7 +279,7 @@ main {
 h1 {
     font-family: var(--font-cuerpo);
     font-size: clamp(45px, 11vw, 160px);
-    font-weight: 900;
+    font-weight: 400;
     line-height: 1.15;
     letter-spacing: .02em;
     text-align: center;
@@ -272,13 +291,13 @@ h1 {
     width: 100%;
 
     color: #333333;
-    font-weight: 600;
+    font-weight: 400;
 }
 
 h2 {
     font-family: var(--font-cuerpo);
     font-size: clamp(30px, 6vw, 96px);
-    font-weight: 900;
+    font-weight: 400;
     line-height: 1.15;
     letter-spacing: .02em;
     text-align: center;
@@ -288,7 +307,7 @@ h2 {
 .texto-principal-frase {
     font-family: var(--font-cuerpo);
     font-size: clamp(20px, 3vw, 48px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.15;
     letter-spacing: .02em;
    
@@ -350,7 +369,7 @@ h2 {
 .frase-navegacion {
     font-family: var(--font-titulos);
     font-size: clamp(40px, 6vw, 95px);
-    font-weight: 600;
+    font-weight: 400;
     text-align: right;
     line-height: 1;
     color: var(--amarillo);
@@ -370,7 +389,7 @@ h2 {
     padding: clamp(36px, 6vw, 80px) clamp(24px, 4.5vw, 62px);
     overflow: hidden;
     font-family: var(--font-cuerpo);
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .apartado-final > p {
@@ -424,7 +443,7 @@ h2 {
     width: 32%;
     font-family: var(--font-titulos);
     font-size: clamp(32px, 5vw, 68px);
-    font-weight: 600;
+    font-weight: 400;
     color: var(--amarillo);
     text-align: right;
     line-height: 1.15;
@@ -437,7 +456,7 @@ h2 {
     left: 0;
     font-family: var(--font-titulos);
     font-size: clamp(32px, 5vw, 68px);
-    font-weight: 600;
+    font-weight: 400;
     color: var(--amarillo);
     text-align: left;
     line-height: 1.15;
@@ -507,7 +526,7 @@ h2 {
 .footer-slogan {
     margin: 0 0 clamp(24px, 3vw, 36px);
     font-size: clamp(22px, 2.5vw, 36px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.12;
 }
 
@@ -515,7 +534,7 @@ h2 {
     margin: 0;
     color: #a6a7a3;
     font-size: clamp(24px, 2.8vw, 36px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.15;
 }
 
@@ -565,7 +584,7 @@ h2 {
 .footer-links a {
     color: #a6a7a3;
     font-size: clamp(16px, 1.7vw, 24px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.25;
     text-decoration: none;
 }
@@ -582,7 +601,7 @@ h2 {
 .footer-school {
     margin: 0;
     font-size: clamp(24px, 2.5vw, 36px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.15;
 }
 
@@ -590,7 +609,7 @@ h2 {
     margin: clamp(14px, 1.8vw, 24px) 0 0;
     color: #a6a7a3;
     font-size: clamp(18px, 1.8vw, 26px);
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .footer-address {
@@ -679,7 +698,7 @@ h2 {
     color: var(--amarillo);
     font-family: var(--font-titulos);
     font-size: clamp(36px, 6vw, 72px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1;
     white-space: nowrap;
 }
@@ -708,7 +727,7 @@ h2 {
     margin: 0;
     color: var(--gris-oscuro);
     font-size: clamp(68px, 11.5vw, 132px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1;
 }
 
@@ -723,7 +742,7 @@ h2 {
     color: var(--gris-oscuro);
     font-family: var(--font-cuerpo);
     font-size: clamp(42px, 10.5vw, 118px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1;
     white-space: nowrap;
 }
@@ -739,7 +758,7 @@ h2 {
     color: var(--gris-oscuro);
     font-family: var(--font-cuerpo);
     font-size: clamp(42px, 10.5vw, 118px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1;
     white-space: nowrap;
 }
@@ -763,7 +782,7 @@ h2 {
     width: min(100%, 680px);
     color: var(--gris-oscuro);
     font-size: clamp(18px, 1.8vw, 24px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.32;
 }
 
@@ -772,7 +791,7 @@ h2 {
     color: var(--gris-oscuro);
     font-family: var(--font-cuerpo);
     font-size: clamp(32px, 4vw, 52px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1;
 }
 
@@ -794,7 +813,7 @@ h2 {
     color: var(--gris-oscuro);
     font-family: var(--font-titulos);
     font-size: clamp(40px, 5vw, 68px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.1;
     text-align: right;
     white-space: nowrap;
@@ -834,7 +853,7 @@ h2 {
     color: var(--gris-oscuro);
     font-family: var(--font-cuerpo);
     font-size: clamp(30px, 3.6vw, 48px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.1;
     text-align: left;
 }
@@ -843,7 +862,7 @@ h2 {
     margin: 0 0 28px;
     color: var(--gris-oscuro);
     font-size: clamp(18px, 1.7vw, 23px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.32;
 }
 
@@ -860,7 +879,7 @@ h2 {
     color: var(--amarillo);
     font-family: var(--font-titulos);
     font-size: clamp(56px, 7.2vw, 92px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.15;
     pointer-events: none;
 }
@@ -905,7 +924,7 @@ h2 {
     color: var(--amarillo);
     font-family: var(--font-titulos);
     font-size: clamp(52px, 7vw, 88px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 0.82;
     text-align: left;
     opacity: 0.45;
@@ -931,7 +950,7 @@ h2 {
     color: var(--gris-oscuro);
     font-family: var(--font-cuerpo);
     font-size: clamp(42px, 6vw, 76px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 0.98;
 }
 
@@ -942,7 +961,7 @@ h2 {
     margin: 0 0 14px;
     color: var(--gris-oscuro);
     font-size: clamp(17px, 1.65vw, 22px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.32;
 }
 
@@ -988,7 +1007,7 @@ h2 {
     color: var(--gris-oscuro);
     font-family: var(--font-cuerpo);
     font-size: clamp(24px, 3vw, 38px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1;
 }
 
@@ -1228,16 +1247,17 @@ h2 {
    max-width: 900px;
    margin: 0;
    font-size: clamp(46px, 9vw, 112px);
-   font-weight: 600;
+   font-weight: 400;
    line-height: 0.94;
 }
 
-.casos-intro > p:last-child {
+.casos-intro p {
    max-width: 360px;
    margin: 0 0 8px;
    font-size: clamp(18px, 2vw, 25px);
-   font-weight: 600;
+   font-weight: 400;
    line-height: 1.25;
+   padding: .25em 0;
 }
 
 .caso {
@@ -1250,7 +1270,7 @@ h2 {
 .caso h2 {
    margin: 18px 0 24px;
    font-size: clamp(42px, 6vw, 76px);
-   font-weight: 600;
+   font-weight: 400;
    line-height: 0.98;
 }
 
@@ -1262,7 +1282,7 @@ h2 {
 .caso h3 {
    margin: 36px 0 18px;
    font-size: clamp(25px, 3vw, 38px);
-   font-weight: 600;
+   font-weight: 400;
    line-height: 1.05;
 }
 
@@ -1273,7 +1293,7 @@ h2 {
 .caso-bajada {
    margin: 0 0 28px;
    font-size: clamp(21px, 2.4vw, 32px);
-   font-weight: 600;
+   font-weight: 400;
    line-height: 1.2;
 }
 
@@ -1406,7 +1426,7 @@ h2 {
    color: var(--amarillo);
    font-family: var(--font-titulos);
    font-size: clamp(64px, 9vw, 112px);
-   font-weight: 600;
+   font-weight: 400;
    line-height: 0.85;
 }
 
@@ -1626,14 +1646,14 @@ h2 {
 .proyecto-tema h2 {
     margin: 0;
     font-size: clamp(48px, 8vw, 104px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 0.92;
 }
 
 .proyecto-tema-texto {
     max-width: 520px;
     font-size: clamp(18px, 1.8vw, 24px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.3;
 }
 
@@ -1647,7 +1667,7 @@ h2 {
     border-left: 4px solid var(--gris-oscuro);
     font-family: var(--font-titulos);
     font-size: clamp(23px, 3vw, 38px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.08;
 }
 
@@ -1663,7 +1683,7 @@ h2 {
 .proyecto-abordaje > h2 {
     margin: 18px 0 24px;
     font-size: clamp(42px, 6vw, 76px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 0.98;
 }
 
@@ -1676,7 +1696,7 @@ h2 {
 .proyecto-bajada {
     margin: 0 0 22px;
     font-size: clamp(21px, 2.4vw, 32px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.2;
 }
 
@@ -1764,7 +1784,7 @@ h2 {
 .especie-card h3 {
     margin: 24px 24px 12px;
     font-size: clamp(23px, 2.5vw, 32px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1;
 }
 
@@ -1845,7 +1865,7 @@ h2 {
 .proyecto-recorrido h3 {
     margin: 22px 0 12px;
     font-size: clamp(21px, 2vw, 27px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.05;
 }
 
@@ -2066,6 +2086,31 @@ html.intro-activa body {
     .fondo-adn.visible {
         opacity: .6;
     }
+}
+
+
+/* GRADIENTE DE CONTRASTE (js/fondo-gradiente.js)
+   Gira con el scroll hacia el texto amarillo visible y oscurece ese borde
+   para que el amarillo se lea; el resto de la pantalla queda claro. */
+
+.fondo-gradiente {
+    --ga: 90deg;   /* ángulo: el extremo 100% apunta al texto amarillo dominante */
+    --fa: 0;       /* intensidad del extremo 100% */
+    --fb: 0;       /* intensidad del extremo 0% (amarillo en el lado opuesto) */
+    --pa: 100%;    /* desde dónde es gris pleno el extremo 100% */
+    --pb: 0%;      /* hasta dónde es gris pleno el extremo 0% */
+
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background: linear-gradient(var(--ga),
+        rgb(var(--gris-medio) / var(--fb)) 0%,
+        rgb(var(--gris-medio) / var(--fb)) var(--pb),
+        rgb(var(--gris-medio) / 0) calc(var(--pb) + 18%),
+        rgb(var(--gris-medio) / 0) calc(var(--pa) - 18%),
+        rgb(var(--gris-medio) / var(--fa)) var(--pa),
+        rgb(var(--gris-medio) / var(--fa)) 100%);
 }
 
 
