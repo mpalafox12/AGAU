@@ -15,7 +15,7 @@ const URL_DAT_GUI = "https://cdn.jsdelivr.net/npm/dat.gui@0.7.9/build/dat.gui.mo
 // descargarla como JSON; para fijar una configuración, copia sus valores aquí.
 const CONFIG_INICIAL = {
     hover: {
-        activo: true,
+        activo: false,
         radio: 0.32,          // radio de influencia del cursor (en pantalla, 1 = media altura)
         empuje: 0.9,          // cuánto se apartan las partículas del cursor
         temblor: 0.15,        // vibración de las partículas bajo el cursor

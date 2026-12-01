@@ -662,12 +662,6 @@ h2 {
     font-size: clamp(40px, 5vw, 80px);
 }
 
-.pagina-crispr,
-.pagina-casos,
-.pagina-proyecto {
-    background: var(--fondo-claro);
-}
-
 .pagina-crispr .contenido,
 .pagina-casos .contenido,
 .pagina-proyecto .contenido {
@@ -900,7 +894,7 @@ h2 {
     min-height: 100vh;
     overflow: hidden;
     padding: clamp(72px, 11vw, 148px) clamp(24px, 8vw, 112px) 340px;
-    background: var(--fondo-claro);
+    background: transparent;
 }
 
 .pagina-crispr .procedimiento-fondo {
@@ -1148,13 +1142,53 @@ h2 {
 }
 
 .pagina-casos-main {
-   background: var(--fondo-claro);
+   background: transparent;
 }
 
 .pagina-casos-main h1,
 .pagina-casos-main h2,
 .pagina-casos-main h3 {
    text-transform: uppercase;
+}
+
+.pagina-tipografia .tipografía {
+   margin: 0;
+   padding: clamp(48px, 8vw, 112px) 24px;
+   background: #e7e513;
+   font-size: clamp(24px, 5vw, 64px);
+   line-height: 1.35;
+   text-align: center;
+}
+
+.pagina-tipografia .tipografía-letra {
+   display: inline-block;
+   transition: color 180ms ease, font-size 180ms ease;
+}
+
+.pagina-tipografia .tipografía-letra:hover {
+   color: #fbfcf4;
+   font-size: calc(1em + 20px);
+}
+
+.pagina-tipografia .tipografia-textos {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: clamp(24px, 4vw, 56px);
+   padding: clamp(48px, 8vw, 112px) clamp(24px, 8vw, 112px);
+}
+
+.pagina-tipografia .tipografia-texto {
+   display: flex;
+   align-items: center;
+   aspect-ratio: 1;
+   padding: clamp(24px, 3.5vw, 44px);
+   background: var(--fondo-claro);
+}
+
+.pagina-tipografia .tipografia-texto p {
+   margin: 0;
+   font-size: clamp(17px, 1.65vw, 22px);
+   line-height: 1.32;
 }
 
 .casos-intro h2,
@@ -1390,7 +1424,7 @@ h2 {
 }
 
 .caso-invivo {
-   background: var(--fondo-claro);
+   background: transparent;
 }
 
 .caso-invivo-contenido {
@@ -1440,6 +1474,29 @@ h2 {
    height: clamp(320px, 42vw, 520px);
 }
 
+.pagina-experiencia .caso,
+.pagina-experiencia .caso-invivo-contenido {
+   align-items: stretch;
+}
+
+.pagina-experiencia .caso-imagen {
+   height: auto;
+}
+
+.pagina-experiencia .caso-imagen img {
+   height: 100%;
+   min-height: 0;
+}
+
+.pagina-experiencia #edicion-invivo .caso-imagen {
+   height: 100%;
+   align-self: stretch;
+}
+
+.pagina-experiencia #edicion-invivo .caso-imagen img {
+   height: 100%;
+}
+
 @media (max-width: 700px) {
    .casos-intro,
    .caso,
@@ -1448,6 +1505,14 @@ h2 {
    .caso-cancer,
    .caso-agricultura {
        grid-template-columns: 1fr;
+   }
+
+   .pagina-tipografia .tipografia-textos {
+       grid-template-columns: 1fr;
+   }
+
+   .pagina-tipografia .tipografia-texto {
+       aspect-ratio: auto;
    }
 
    .casos-intro {
@@ -1499,13 +1564,26 @@ h2 {
        height: clamp(280px, 80vw, 420px);
    }
 
+   .pagina-experiencia .caso-imagen {
+       height: auto;
+   }
+
+   .pagina-experiencia .caso-imagen img {
+       height: auto;
+   }
+
+   .pagina-experiencia #edicion-invivo .caso-imagen,
+   .pagina-experiencia #edicion-invivo .caso-imagen img {
+       height: auto;
+   }
+
    .caso-hitos {
        gap: 24px;
    }
 }
 
 .pagina-proyecto-main {
-    background: var(--fondo-claro);
+    background: transparent;
 }
 
 .pagina-proyecto-main h1,
@@ -1676,7 +1754,7 @@ h2 {
     min-width: 0;
     padding-bottom: 24px;
     border-bottom: 4px solid var(--amarillo);
-    background: var(--fondo-claro);
+    background: transparent;
 }
 
 .especie-card .proyecto-figura {
