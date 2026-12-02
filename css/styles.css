@@ -183,8 +183,15 @@ body {
 
 .contactanos {
     margin: 0;
+    color: inherit;
     font-size: clamp(18px, 1.6vw, 25px);
+    text-decoration: none;
     transition: color 180ms ease;
+}
+
+.contactanos:hover,
+.contactanos:focus-visible {
+    color: var(--amarillo);
 }
 
 @media (max-width: 600px) {
@@ -606,10 +613,20 @@ h2 {
 }
 
 .footer-date {
+    display: inline-block;
     margin: clamp(14px, 1.8vw, 24px) 0 0;
     color: #a6a7a3;
     font-size: clamp(18px, 1.8vw, 26px);
     font-weight: 400;
+    text-decoration: none;
+    transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.footer-date:hover,
+.footer-date:focus-visible {
+    color: var(--gris-oscuro);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
 }
 
 .footer-address {
@@ -1187,20 +1204,66 @@ h2 {
 .pagina-tipografia .tipografía {
    margin: 0;
    padding: clamp(48px, 8vw, 112px) 24px;
-   background: #e7e513;
+   background: var(--amarillo);
    font-size: clamp(24px, 5vw, 64px);
    line-height: 1.35;
+   letter-spacing: 0.02em;
    text-align: center;
+   white-space: normal;
 }
 
 .pagina-tipografia .tipografía-letra {
    display: inline-block;
-   transition: color 180ms ease, font-size 180ms ease;
+   position: relative;
+   cursor: pointer;
+   outline: none;
+   transition: color 180ms ease, transform 180ms ease, text-shadow 180ms ease;
 }
 
-.pagina-tipografia .tipografía-letra:hover {
-   color: #fbfcf4;
-   font-size: calc(1em + 20px);
+.pagina-tipografia .tipografía-letra:hover,
+.pagina-tipografia .tipografía-letra:focus-visible,
+.pagina-tipografia .tipografía-letra.activa {
+   color: var(--fondo-claro);
+   transform: translateY(-0.08em) scale(1.12);
+   text-shadow: 0 0 16px rgba(251, 252, 244, 0.55);
+}
+
+.pagina-tipografia .tipografía-letra:focus-visible {
+   border-bottom: 2px solid var(--amarillo);
+}
+
+.pagina-tipografia .tipografia-muestra {
+   padding: clamp(72px, 9vw, 128px) clamp(24px, 8vw, 112px);
+   background: var(--amarillo);
+}
+
+.pagina-tipografia .tipografia-muestra-cabecera {
+   display: grid;
+   grid-template-columns: 0.7fr 1.3fr;
+   align-items: end;
+   gap: 32px;
+   margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.pagina-tipografia .tipografia-muestra-cabecera p {
+   margin: 0;
+   font-family: var(--font-titulos);
+   font-size: clamp(15px, 1.4vw, 19px);
+   font-weight: 700;
+   letter-spacing: 0.05em;
+}
+
+.pagina-tipografia .tipografia-muestra-cabecera h2 {
+   margin: 0;
+   color: var(--gris-oscuro);
+   font-size: clamp(42px, 6vw, 78px);
+   line-height: 0.92;
+   text-align: left;
+   text-transform: uppercase;
+}
+
+.pagina-tipografia .tipografia-muestra-panel {
+   border: 1px solid var(--gris-oscuro);
 }
 
 .pagina-tipografia .tipografia-textos {
@@ -1211,17 +1274,33 @@ h2 {
 }
 
 .pagina-tipografia .tipografia-texto {
-   display: flex;
-   align-items: center;
-   aspect-ratio: 1;
-   padding: clamp(24px, 3.5vw, 44px);
+   min-height: clamp(360px, 38vw, 520px);
+   padding: clamp(28px, 4vw, 52px);
    background: var(--fondo-claro);
+   border-bottom: 5px solid var(--amarillo);
 }
 
 .pagina-tipografia .tipografia-texto p {
    margin: 0;
    font-size: clamp(17px, 1.65vw, 22px);
+   font-weight: 400;
    line-height: 1.32;
+}
+
+.pagina-tipografia .tipografia-texto .tipografia-etiqueta {
+   margin-bottom: 18px;
+   color: var(--gris-oscuro);
+   font-family: var(--font-titulos);
+   font-size: clamp(14px, 1.3vw, 18px);
+   font-weight: 700;
+   letter-spacing: 0.05em;
+}
+
+.pagina-tipografia .tipografia-texto h2 {
+   margin: 0 0 24px;
+   font-size: clamp(36px, 4.2vw, 54px);
+   line-height: 0.95;
+   text-align: left;
 }
 
 .casos-intro h2,
@@ -1560,6 +1639,21 @@ h2 {
 
    .pagina-tipografia .tipografia-texto {
        aspect-ratio: auto;
+       min-height: 0;
+   }
+
+   .pagina-tipografia .tipografia-muestra-cabecera {
+       grid-template-columns: 1fr;
+   }
+
+   .pagina-tipografia .tipografia-muestra-cabecera h2 {
+       font-size: clamp(36px, 11vw, 58px);
+   }
+
+   .pagina-tipografia .tipografía {
+       padding: 28px 20px;
+       font-size: clamp(18px, 5.5vw, 28px);
+       letter-spacing: 0.01em;
    }
 
    .casos-intro {
@@ -2204,7 +2298,7 @@ html.intro-activa body {
     grid-template-areas:
         "origen pregunta"
         "origen cierre";
-    align-items: end;
+    align-items: start;
     gap: 32px clamp(32px, 7vw, 96px);
     min-height: 72vh;
     background: var(--amarillo);
@@ -2216,19 +2310,21 @@ html.intro-activa body {
 
 .proyecto-tema-origen {
     grid-area: origen;
+    align-self: start;
 }
 
 .proyecto-tema-origen h2 {
     max-width: 900px;
     margin: 0;
     font-size: clamp(54px, 8.8vw, 118px);
-    line-height: 0.82;
+    line-height: 0.92;
     text-transform: uppercase;
 }
 
 .proyecto-tema-pregunta {
     grid-area: pregunta;
     align-self: start;
+    padding-top: clamp(32px, 3.2vw, 42px);
 }
 
 .proyecto-tema-pregunta p {
@@ -2267,7 +2363,7 @@ html.intro-activa body {
 
 .proyecto-regeneracion-nueva {
     display: grid;
-    grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+    grid-template-columns: minmax(260px, 0.92fr) minmax(300px, 1.08fr);
     grid-template-areas:
         "cabecera imagen"
         "cuerpo imagen"
@@ -2286,6 +2382,7 @@ html.intro-activa body {
     margin: 18px 0 20px;
     font-size: clamp(48px, 7vw, 88px);
     line-height: 0.92;
+    text-align: left;
 }
 
 .regeneracion-cabecera > p:last-child {
@@ -2297,7 +2394,10 @@ html.intro-activa body {
 
 .proyecto-regeneracion-nueva .proyecto-regeneracion-imagen {
     grid-area: imagen;
-    height: clamp(360px, 46vw, 620px);
+    width: 100%;
+    max-height: 520px;
+    height: clamp(300px, 38vw, 520px);
+    justify-self: end;
 }
 
 .regeneracion-cuerpo {
@@ -2346,7 +2446,11 @@ html.intro-activa body {
 .proyecto-idea-nueva {
     grid-area: idea;
     border: 0;
-    text-align: right;
+    padding: clamp(28px, 4vw, 52px) clamp(32px, 5vw, 72px);
+    font-size: clamp(20px, 2.3vw, 32px);
+    line-height: 1.05;
+    text-align: center;
+    white-space: nowrap;
 }
 
 .proyecto-especies-nuevas {
@@ -2598,6 +2702,7 @@ html.intro-activa body {
     .proyecto-tema-pregunta,
     .proyecto-tema-cierre {
         margin-top: 32px;
+        padding-top: 0;
     }
 
     .proyecto-regeneracion-nueva .proyecto-regeneracion-imagen {
@@ -2608,6 +2713,7 @@ html.intro-activa body {
     .proyecto-idea-nueva {
         margin-top: 32px;
         text-align: left;
+        white-space: normal;
     }
 
     .proyecto-especies-nuevas,

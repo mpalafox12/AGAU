@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AGAU | CASOS EXITOSOS</title>
+    <title>AGAU | TIPOGRAFÍA</title>
     <link rel="stylesheet" href="./css/styles.css">
     <script src="./js/link-scramble.js" defer></script>
     <script type="module" src="./js/fondo-adn.js"></script>
@@ -34,7 +34,7 @@
             </svg>
         </a>
 
-        <p class="contactanos">CONTÁCTANOS</p>
+        <a class="contactanos" href="mailto:mpalafox@centro.edu.mx">CONTÁCTANOS</a>
     </header>
 
     <main class="pagina-casos-main">
@@ -43,7 +43,7 @@
                 <p>AGAU<br>REGULAR</p>
             </div>
             <div class="header-titulo-crispr">
-                <h1 aria-label="CASOS EXITOSOS">
+                <h1 aria-label="TIPOGRAFÍA">
                     <span class="titulo-linea" aria-hidden="true">TIPOGRAFÍA</span>
                 </h1>
             </div>
@@ -55,9 +55,13 @@
 
         <section class="tipografia-textos" aria-label="Concepto de la tipografía">
             <article class="tipografia-texto">
+                <p class="tipografia-etiqueta">02 / SISTEMA VISUAL</p>
+                <h2>Diseñada para AGAU</h2>
                 <p>La tipografía fue <strong>diseñada exclusivamente para construir la identidad visual</strong> del proyecto. Se basa en el estilo <em>neo grotesco</em>, caracterizado por sus formas limpias, estructuras sencillas y apariencia funcional, lo que permite transmitir una estética contemporánea vinculada con el ámbito tecnológico y científico. A partir de esta base, se desarrolló una <strong>tipografía propia</strong> que incorpora modificaciones en la estructura de algunos caracteres para darle un carácter distintivo.</p>
             </article>
             <article class="tipografia-texto">
+                <p class="tipografia-etiqueta">03 / CORTE TIPOGRÁFICO</p>
+                <h2>La letra como secuencia</h2>
                 <p>Su principal característica es la intervención en el palo de la letra <em>E</em>, al que se le incorpora un corte que <strong>simula la ruptura de una secuencia de ADN</strong> durante el proceso de edición genética con CRISPR. Este detalle retoma visualmente la idea de <em>alterar un código existente</em>, trasladando un procedimiento científico al lenguaje tipográfico. De esta manera, la tipografía no solo cumple una función comunicativa, sino que también se convierte en un <strong>elemento conceptual de la identidad</strong>, conectando sus características formales con el tema central de AGAU.</p>
             </article>
         </section>
@@ -76,11 +80,32 @@
                         const letra = document.createElement('span');
                         letra.className = 'tipografía-letra';
                         letra.textContent = caracter;
+                        letra.tabIndex = 0;
+                        letra.setAttribute('role', 'button');
+                        letra.setAttribute('aria-label', `Caracter ${caracter}`);
                         caracteres.append(letra);
                     });
 
                     node.replaceWith(caracteres);
                 });
+
+            muestraTipografica.addEventListener('click', (event) => {
+                const letra = event.target.closest('.tipografía-letra');
+                if (!letra) return;
+
+                muestraTipografica.querySelectorAll('.tipografía-letra.activa')
+                    .forEach((activa) => {
+                        if (activa !== letra) activa.classList.remove('activa');
+                    });
+                letra.classList.toggle('activa');
+            });
+
+            muestraTipografica.addEventListener('keydown', (event) => {
+                if (event.key !== 'Enter' && event.key !== ' ') return;
+                if (!event.target.classList.contains('tipografía-letra')) return;
+                event.preventDefault();
+                event.target.click();
+            });
         }
     </script>
 
@@ -109,7 +134,7 @@
         </nav>
         <div class="footer-info">
             <p class="footer-school">CENTRO DE DISEÑO<br>CINE Y TELEVISIÓN</p>
-            <p class="footer-date">9 y 10 DIC 2026</p>
+            <a class="footer-date" href="./exposicion-agau.ics" download aria-label="Agregar la exposición AGAU del 9 y 10 de diciembre de 2026 al calendario">9 y 10 DIC 2026</a>
             <a class="footer-address" href="https://www.google.com/maps/search/?api=1&amp;query=Av+Constituyentes+455%2C+Am%C3%A9rica%2C+Miguel+Hidalgo%2C+11820+Ciudad+de+M%C3%A9xico%2C+CDMX" target="_blank" rel="noopener noreferrer">
                 Av Constituyentes 455,<br>
                 América, Miguel Hidalgo,<br>
