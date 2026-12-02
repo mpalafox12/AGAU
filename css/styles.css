@@ -986,9 +986,8 @@ h2 {
 }
 
 .pagina-crispr .procedimiento-contenido p {
-    display: grid;
-    grid-template-columns: 24px 1fr;
-    gap: 8px;
+    position: relative;
+    padding-left: 32px;
     margin: 0 0 14px;
     color: var(--gris-oscuro);
     font-size: clamp(17px, 1.65vw, 22px);
@@ -997,6 +996,10 @@ h2 {
 }
 
 .pagina-crispr .procedimiento-contenido p span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 24px;
     color: var(--amarillo);
     font-family: var(--font-titulos);
 }
@@ -1094,7 +1097,7 @@ h2 {
         right: 0;
         width: 75vw;
         font-size: clamp(30px, 8vw, 44px);
-        opacity: 0.45;
+        opacity: 0.12;
     }
 
     .pagina-crispr .tipos-edicion-crispr {
@@ -1132,7 +1135,7 @@ h2 {
     }
 
    .pagina-crispr .procedimiento-crispr {
-       grid-template-columns: 1fr;
+       grid-template-columns: minmax(0, 1fr);
        min-height: 0;
        padding: 72px 24px 48px;
    }
@@ -1142,7 +1145,7 @@ h2 {
        left: -8px;
        font-size: clamp(42px, 12vw, 58px);
        line-height: 0.86;
-       opacity: 0.75;
+       opacity: 0.25;
    }
 
    .pagina-crispr .procedimiento-contenido {
@@ -1150,6 +1153,7 @@ h2 {
        top: auto;
        left: auto;
        width: 100%;
+       min-width: 0;
    }
 
    .pagina-crispr .procedimiento-contenido h2 {
@@ -1172,6 +1176,7 @@ h2 {
        top: auto;
        right: auto;
        width: 100%;
+      min-width: 0;
        margin-top: 28px;
    }
 
@@ -1179,6 +1184,17 @@ h2 {
        grid-template-columns: 64px 1fr;
        gap: 16px;
        min-height: 72px;
+   }
+
+   .pagina-crispr .paso-crispr h3 {
+       min-width: 0;
+       overflow-wrap: anywhere;
+   }
+
+   .pagina-crispr .footer {
+       position: relative;
+       top: 0;
+       margin-bottom: 0;
    }
 
    .pagina-crispr .paso-crispr img {
@@ -2758,5 +2774,138 @@ html.intro-activa body {
     .proyecto-recorrido-nuevo h3,
     .proyecto-recorrido-nuevo p {
         max-width: none;
+    }
+}
+
+@media (max-width: 760px) {
+    html {
+        scroll-snap-type: y proximity;
+    }
+
+    .encabezado,
+    main,
+    section,
+    footer {
+        scroll-snap-stop: normal;
+    }
+
+    main {
+        min-height: 0;
+    }
+
+    .texto-fondo-header {
+        top: auto;
+        left: auto;
+        padding: 8px 18px 0;
+        font-size: clamp(22px, 8.5vw, 36px);
+        line-height: 1.08;
+        text-align: center;
+    }
+
+    .texto-fondo-header .linea {
+        width: 100%;
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .texto-principal-header {
+        margin-top: clamp(24px, 7vh, 52px);
+        padding: 0 16px;
+    }
+
+    .texto-principal-header h1 {
+        position: static;
+        top: auto;
+        left: auto;
+        right: auto;
+        width: 100%;
+        margin: 0;
+        font-size: clamp(27px, 8.4vw, 44px);
+        line-height: 1.08;
+        letter-spacing: 0;
+    }
+
+    .frase_principal {
+        margin-top: 40px;
+        padding: 0 20px;
+    }
+
+    .frase_principal h2 {
+        margin: 0;
+        font-size: clamp(23px, 7vw, 34px);
+        line-height: 1.12;
+    }
+
+    .frase_principal h2 br {
+        display: none;
+    }
+
+    .texto-principal-frase {
+        position: static;
+        top: auto;
+        margin-top: 18px;
+        font-size: clamp(18px, 5.2vw, 24px);
+        line-height: 1.2;
+    }
+
+    .navegacion {
+        left: auto;
+        width: 100%;
+        margin: 72px 0 64px;
+        padding: 0 22px;
+        font-size: clamp(21px, 6.4vw, 28px);
+        line-height: 1.2;
+    }
+
+    .navegacion nav {
+        width: 100%;
+        gap: 14px;
+    }
+
+    .navegacion a {
+        width: 100%;
+        gap: 14px;
+    }
+
+    .navegacion a img {
+        width: clamp(44px, 13vw, 58px);
+    }
+
+    .frase-navegacion {
+        position: static;
+        right: auto;
+        top: auto;
+        width: 100%;
+        margin: 48px 0 0;
+        font-size: clamp(34px, 10vw, 48px);
+        line-height: 1;
+    }
+
+    .apartado-final {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .apartado-final > p {
+        font-size: clamp(24px, 8vw, 38px);
+        line-height: 1.12;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+    }
+
+    .footer-left,
+    .footer-links,
+    .footer-info {
+        grid-column: 1;
+    }
+
+    .footer-school {
+        font-size: clamp(20px, 7vw, 28px);
     }
 }
