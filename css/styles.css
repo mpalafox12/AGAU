@@ -1369,6 +1369,19 @@ h2 {
    padding: .25em 0;
 }
 
+.pagina-experiencia .casos-intro {
+   align-items: center;
+}
+
+.pagina-experiencia .casos-intro > div {
+   display: grid;
+   gap: 24px;
+}
+
+.pagina-experiencia .casos-intro > div p {
+   margin: 0;
+}
+
 .caso {
    display: grid;
    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.8fr);
@@ -1614,6 +1627,45 @@ h2 {
 
 .caso-agricultura .caso-imagen {
    height: clamp(320px, 42vw, 520px);
+}
+
+/* CASO 01 · MEDICINA */
+.caso-casgevy .caso-texto {
+   max-width: 760px;
+}
+
+.caso-casgevy .caso-bajada {
+   max-width: 620px;
+   text-wrap: pretty;
+}
+
+.caso-casgevy .caso-texto ul,
+.caso-casgevy .pasos-caso {
+   max-width: 680px;
+   width: 100%;
+}
+
+.caso-casgevy .caso-texto li,
+.caso-casgevy .pasos-caso li,
+.caso-casgevy .caso-datos > div > p:not(.dato-etiqueta) {
+   text-wrap: pretty;
+   overflow-wrap: break-word;
+}
+
+.caso-casgevy .pasos-caso li {
+   align-items: start;
+   line-height: 1.32;
+}
+
+.caso-casgevy .pasos-caso li:nth-child(2) {
+   grid-template-columns: 42px minmax(0, 1fr);
+   width: 100%;
+   text-wrap: balance;
+}
+
+.pasos-caso .paso-texto {
+   color: inherit;
+   font-family: var(--font-cuerpo);
 }
 
 .pagina-experiencia .caso,
